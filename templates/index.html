@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Stats -->
+<div style="display:flex; gap:16px; margin-bottom:20px;">
+    <div class="card" style="flex:1; text-align:center; padding:16px;">
+        <div style="font-size:28px; font-weight:bold; color:#f39c12;">{{ counts.lead }}</div>
+        <div style="font-size:12px; color:#888; margin-top:4px;">LEADS</div>
+    </div>
+    <div class="card" style="flex:1; text-align:center; padding:16px;">
+        <div style="font-size:28px; font-weight:bold; color:#27ae60;">{{ counts.active }}</div>
+        <div style="font-size:12px; color:#888; margin-top:4px;">ACTIVE</div>
+    </div>
+    <div class="card" style="flex:1; text-align:center; padding:16px;">
+        <div style="font-size:28px; font-weight:bold; color:#95a5a6;">{{ counts.inactive }}</div>
+        <div style="font-size:12px; color:#888; margin-top:4px;">INACTIVE</div>
+    </div>
+    <div class="card" style="flex:1; text-align:center; padding:16px;">
+        <div style="font-size:28px; font-weight:bold; color:#2c3e50;">{{ counts.lead + counts.active + counts.inactive }}</div>
+        <div style="font-size:12px; color:#888; margin-top:4px;">TOTAL</div>
+    </div>
+</div>
+
+<div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2 style="margin:0;">Customers</h2>
+        <a href="/add" class="btn btn-primary">+ Add Customer</a>
+    </div>
+
+    <!-- Search & Filter -->
+    <form method="GET" style="display:flex; gap:10px; margin-bottom:16px;">
+        <input name="search" placeholder="Search name, email, company..." value="{{ search }}" style="margin:0; flex:1;">
+        <select name="status" style="margin:0; width:140px;">
+            <option value="">All Status</option>
+            <option value="lead" {% if status_filter=='lead' %}selected{% endif %}>Lead</option>
+            <option value="active" {% if status_filter=='active' %}selected{% endif %}>Active</option>
+            <option value="inactive" {% if status_filter=='inactive' %}selected{% endif %}>Inactive</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a href="/" class="btn btn-secondary">Clear</a>
+    </form>
+
+    {% if customers %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th><th>Company</th><th>Email</th><th>Phone</th><th>Status</th><th>Added</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for c in customers %}
+        <tr>
+            <td><a href="/customer/{{ c.id }}" style="color:#2c3e50; font-weight:bold;">{{ c.name }}</a></td>
+            <td>{{ c.company or '—' }}</td>
+            <td>{{ c.email or '—' }}</td>
+            <td>{{ c.phone or '—' }}</td>
+            <td><span class="badge badge-{{ c.status }}">{{ c.status }}</span></td>
+            <td style="color:#aaa; font-size:12px;">{{ c.created_at }}</td>
+            <td>
+                <a href="/customer/{{ c.id }}/edit" class="btn btn-secondary" style="font-size:12px;">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color:#aaa; text-align:center; padding:30px 0;">No customers found.</p>
+    {% endif %}
+</div>
+{% endblock %}

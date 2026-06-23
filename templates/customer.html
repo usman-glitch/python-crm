@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display:flex; gap:20px; align-items:flex-start;">
+
+    <!-- Left: customer info -->
+    <div style="flex:1;">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                <div>
+                    <h2>{{ customer.name }}</h2>
+                    <span class="badge badge-{{ customer.status }}" style="margin-top:6px;">{{ customer.status }}</span>
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <a href="/customer/{{ customer.id }}/edit" class="btn btn-secondary">Edit</a>
+                    <a href="/customer/{{ customer.id }}/delete" class="btn btn-danger"
+                       onclick="return confirm('Delete this customer?')">Delete</a>
+                </div>
+            </div>
+            <hr style="margin:16px 0; border:none; border-top:1px solid #f0f0f0;">
+            <table style="width:100%;">
+                <tr><td style="color:#888; width:100px; padding:6px 0;">Email</td><td>{{ customer.email or '—' }}</td></tr>
+                <tr><td style="color:#888; padding:6px 0;">Phone</td><td>{{ customer.phone or '—' }}</td></tr>
+                <tr><td style="color:#888; padding:6px 0;">Company</td><td>{{ customer.company or '—' }}</td></tr>
+                <tr><td style="color:#888; padding:6px 0;">Added</td><td>{{ customer.created_at }}</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Right: notes -->
+    <div style="flex:1;">
+        <div class="card">
+            <h2>Notes</h2>
+            <form method="POST" action="/customer/{{ customer.id }}/note" style="margin-bottom:16px;">
+                <textarea name="note" rows="3" placeholder="Add a note..." style="margin-bottom:8px;"></textarea>
+                <button type="submit" class="btn btn-primary">Add Note</button>
+            </form>
+            {% if notes %}
+                {% for n in notes %}
+                <div style="border-top:1px solid #f0f0f0; padding:10px 0;">
+                    <div style="font-size:13px;">{{ n.note }}</div>
+                    <div style="font-size:11px; color:#aaa; margin-top:4px;">{{ n.created_at }}</div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p style="color:#aaa; font-size:13px;">No notes yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+<div style="margin-top:8px;">
+    <a href="/" style="color:#888; font-size:13px;">← Back to customers</a>
+</div>
+{% endblock %}

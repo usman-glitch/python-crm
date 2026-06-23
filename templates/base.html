@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple CRM</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #f4f6f8; color: #333; }
+        nav {
+            background: #2c3e50; color: white; padding: 14px 30px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        nav a { color: white; text-decoration: none; font-weight: bold; font-size: 18px; }
+        nav .nav-links a {
+            margin-left: 20px; color: #ccc; font-size: 14px; font-weight: normal;
+        }
+        nav .nav-links a:hover { color: white; }
+        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+        .card {
+            background: white; border-radius: 8px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1); padding: 24px; margin-bottom: 20px;
+        }
+        h2 { margin-bottom: 16px; font-size: 20px; }
+        .btn {
+            display: inline-block; padding: 8px 16px; border-radius: 5px;
+            text-decoration: none; font-size: 13px; cursor: pointer; border: none;
+        }
+        .btn-primary { background: #2c3e50; color: white; }
+        .btn-primary:hover { background: #3d5166; }
+        .btn-danger { background: #e74c3c; color: white; }
+        .btn-danger:hover { background: #c0392b; }
+        .btn-secondary { background: #ecf0f1; color: #333; }
+        .btn-secondary:hover { background: #dde1e4; }
+        .badge {
+            display: inline-block; padding: 3px 9px; border-radius: 12px;
+            font-size: 11px; font-weight: bold; text-transform: uppercase;
+        }
+        .badge-lead { background: #f39c12; color: white; }
+        .badge-active { background: #27ae60; color: white; }
+        .badge-inactive { background: #95a5a6; color: white; }
+        input, select, textarea {
+            width: 100%; padding: 9px 12px; border: 1px solid #ccc;
+            border-radius: 5px; font-size: 14px; margin-bottom: 12px;
+        }
+        label { font-size: 13px; color: #555; margin-bottom: 4px; display: block; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #f4f6f8; padding: 10px 12px; text-align: left; font-size: 13px; color: #666; }
+        td { padding: 10px 12px; border-top: 1px solid #f0f0f0; font-size: 14px; }
+        tr:hover td { background: #fafafa; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/">Simple CRM</a>
+    <div class="nav-links">
+        <a href="/">Customers</a>
+        <a href="/add">+ Add Customer</a>
+    </div>
+</nav>
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>
